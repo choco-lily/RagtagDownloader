@@ -1,0 +1,282 @@
+:root {
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --text-color: #e0e0e0;
+    --primary-color: #6200ea;
+    --primary-hover: #7c4dff;
+    --danger-color: #cf6679;
+    --danger-hover: #ff8a80;
+    --input-bg: #2c2c2c;
+    --border-color: #333;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    height: 100vh;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-weight: 600;
+    color: #fff;
+}
+header p {
+    margin: 5px 0 0;
+    color: #aaa;
+    font-size: 0.9em;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    border: 1px solid var(--border-color);
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+label {
+    font-size: 0.9em;
+    font-weight: 600;
+    color: #ccc;
+}
+
+input {
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 12px;
+    color: #fff;
+    font-size: 1rem;
+    font-family: inherit;
+    outline: none;
+    transition: box-shadow 0.2s;
+}
+
+input:focus {
+    box-shadow: 0 0 0 2px var(--primary-color);
+    border-color: transparent;
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+}
+.row input {
+    flex: 1;
+}
+
+.checkbox-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+}
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95em;
+    color: #ddd;
+    cursor: pointer;
+}
+.checkbox-container input {
+    width: auto;
+    margin: 0;
+}
+
+button {
+    padding: 12px 24px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background 0.2s, transform 0.1s;
+}
+button:active {
+    transform: scale(0.98);
+}
+button.primary {
+    background: var(--primary-color);
+    color: #fff;
+}
+button.primary:hover {
+    background: var(--primary-hover);
+}
+button.danger {
+    background: var(--danger-color);
+    color: #000;
+}
+button.danger:hover {
+    background: var(--danger-hover);
+}
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#browseBtn {
+    background: #333;
+    color: #fff;
+}
+#browseBtn:hover {
+    background: #444;
+}
+
+/* Status Bar */
+.status-bar {
+    background: #1e1e1e;
+    border: 1px solid #333;
+    transition: color 0.3s, border-color 0.3s;
+}
+.status-bar.process { color: #69f0ae; border-color: #69f0ae; }
+.status-bar.error { color: #cf6679; border-color: #cf6679; }
+.status-bar.done { color: #448aff; border-color: #448aff; }
+
+/* Confirmation Area */
+.confirmation-box {
+    background: var(--card-bg);
+    border: 1px solid var(--primary-color);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+.confirmation-box h3 { margin-top: 0; }
+.confirmation-box .video-list {
+    max-height: 200px;
+    overflow-y: auto;
+    background: #121212;
+    padding: 10px;
+    border-radius: 6px;
+    margin: 10px 0;
+    font-size: 0.9rem;
+    color: #ccc;
+}
+.confirmation-box .video-list ul {
+    margin: 0; 
+    padding-left: 20px; 
+}
+
+/* Download Cards UI */
+#progressContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 20px;
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+    padding-right: 5px; /* Prevent scrollbar overlap content slightly */
+}
+
+/* Scrollbar Styling */
+#progressContainer::-webkit-scrollbar {
+    width: 8px;
+}
+#progressContainer::-webkit-scrollbar-track {
+    background: #121212; 
+}
+#progressContainer::-webkit-scrollbar-thumb {
+    background: #444; 
+    border-radius: 4px;
+}
+#progressContainer::-webkit-scrollbar-thumb:hover {
+    background: #555; 
+}
+
+.download-card {
+    display: flex;
+    background: #2b2b2b;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 10px;
+    align-items: center;
+    gap: 15px;
+    transition: background 0.2s;
+}
+
+.download-card:hover {
+    background: #333;
+}
+
+.download-card img.thumbnail {
+    width: 120px;
+    height: 68px;
+    object-fit: cover;
+    border-radius: 4px;
+    background: #000;
+    border: 1px solid #333;
+}
+
+.download-card .info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0; /* Enable truncation */
+}
+
+.download-card .title {
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.download-card .stats {
+    font-size: 0.85rem;
+    color: #bbb;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.download-card .stats span {
+    display: inline-block;
+}
+
+.download-card .progress-wrapper {
+    width: 100%;
+}
+
+.download-card .progress-bar-bg {
+    height: 6px;
+    background: #444;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.download-card .progress-bar-fill {
+    height: 100%;
+    background: #6200ea;
+    width: 0%;
+    transition: width 0.2s linear;
+}

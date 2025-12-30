@@ -1,0 +1,23 @@
+{
+  "name": "ragtagdownloader",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "electron src/electron/main.js",
+    "cli": "node src/cli.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^39.2.6"
+  },
+  "dependencies": {
+    "axios": "^1.13.2",
+    "check-disk-space": "^3.4.0",
+    "cheerio": "^1.1.2",
+    "p-limit": "^3.1.0",
+    "yargs": "^18.0.0"
+  }
+}

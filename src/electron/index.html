@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ragtag Downloader</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>Ragtag Downloader</h1>
+            <p>Download your favorite channel content efficiently.</p>
+        </header>
+
+        <!-- Form -->
+        <div class="card form-card">
+            <div class="input-group">
+                <label for="url">Channel URL or ID</label>
+                <input type="text" id="url" placeholder="e.g. UCKzfyYWHQ92z_2jUcSABM8Q or full URL" />
+            </div>
+            
+            <div class="row" style="gap: 20px;">
+                <div class="input-group" style="flex: 1;">
+                    <label for="output">Save Location</label>
+                    <div class="row">
+                        <input type="text" id="output" placeholder="Select folder..." readonly />
+                        <button id="browseBtn">Browse</button>
+                    </div>
+                </div>
+                <div class="input-group" style="width: 140px;">
+                    <label for="concurrency">Max Downloads</label>
+                    <input type="number" id="concurrency" min="1" max="100" value="3" />
+                </div>
+                <div class="input-group" style="width: 180px;">
+                    <label for="speedLimit">Speed Limit (MB/s)</label>
+                    <input type="number" id="speedLimit" min="0" step="0.1" value="0" placeholder="0 = Unlimited" />
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Naming Preferences</label>
+                <div class="checkbox-row">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="useChannelId">
+                        <span class="checkmark"></span>
+                        Use Channel ID instead of Title
+                    </label>
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="useVideoId">
+                        <span class="checkmark"></span>
+                        Use Video ID instead of Title
+                    </label>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="startBtn" class="primary">Start Download</button>
+                <button id="stopBtn" class="danger" disabled>Stop</button>
+            </div>
+        </div>
+
+        <!-- Status Bar & Log Toggle -->
+        <div class="card status-bar-container" style="display: flex; align-items: center; justify-content: space-between; padding: 15px;">
+            <div id="statusBar" style="font-weight: bold; color: #aaa; flex: 1;">
+                Ready to download.
+            </div>
+            <div id="totalSpeed" style="margin-right: 20px; font-weight: 600; color: #69f0ae; display: none;">
+                Total: 0 B/s
+            </div>
+            <div style="display: flex; align-items: center;">
+                <label style="margin-right: 15px; font-size: 0.85rem; display: flex; align-items: center; gap: 5px; cursor: pointer; color: #ccc;">
+                    <input type="checkbox" id="hideCompleted" checked> 
+                    Hide Completed
+                </label>
+                <button id="toggleLogBtn" class="small-btn" style="font-size: 0.8rem; padding: 5px 10px;">Show Logs</button>
+            </div>
+        </div>
+
+        <!-- Log History (Collapsible) -->
+        <div id="logHistory" class="card log-history" style="display: none; max-height: 200px; overflow-y: auto; font-family: monospace; font-size: 0.9rem; margin-top: -10px; border-top: 1px solid #333; background: #1a1a1a;">
+            <!-- Logs go here -->
+        </div>
+
+        <!-- Confirmation Area (Hidden by default) -->
+        <div id="confirmationArea" class="confirmation-area"></div>
+
+        <!-- Download Requests / Progress -->
+        <div id="progressContainer">
+            <!-- Cards injected here -->
+        </div>
+    </div>
+    <script src="renderer.js"></script>
+</body>
+</html>
