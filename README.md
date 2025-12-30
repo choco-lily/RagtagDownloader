@@ -24,7 +24,7 @@ Ragtag Downloader fits seamlessly into your workflow for archiving content from 
 
 1.  Clone the repository:
     ```bash
-    git clone https://github.com/yourusername/RagtagDownloader.git
+    git clone https://github.com/choco-lily/RagtagDownloader.git
     cd RagtagDownloader
     ```
 
